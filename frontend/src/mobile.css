@@ -1,0 +1,29 @@
+﻿.gate { min-height: 100dvh; max-width: 440px; margin: 0 auto; padding: 24px 16px; background: none; box-shadow: none; border-radius: 0; color: #10233f; }
+.gate-hero { background: linear-gradient(180deg, #071a2f 55%, #0f7a4a); border-radius: 24px; padding: 32px 16px 56px; text-align: center; }
+.gate-hero h1 { margin: 0; color: #c6f432; font-size: 2rem; }
+.gate-hero p { margin: 8px 0 0; color: #fff; }
+.gate-card { position: relative; margin: -32px 10px 0; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 12px 32px #071a2f26; }
+.gate-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.gate form { display: grid; gap: 14px; }
+.gate label { display: grid; gap: 6px; font-weight: 600; color: #10233f; }
+.gate input { font-size: 16px; min-height: 48px; color: #10233f; background: #fff; }
+.gate button { min-height: 48px; background: #fff; color: #10233f; }
+.gate button[aria-pressed="true"], .gate button.gate-submit { background: #071a2f; border-color: #071a2f; color: #fff; }
+.gate .gate-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.gate .gate-check input { width: 20px; min-height: 20px; }
+.gate-error { margin: 0; color: #c8102e; }
+
+@media (max-width: 600px) {
+  .app { padding: 0 10px calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .app nav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 10; gap: 2px; background: #fff; border-top: 1px solid #e6edf5; padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .app nav button { min-width: 0; min-height: 48px; padding: 4px 0; font-size: clamp(.68rem, 3.2vw, .85rem); }
+  .app header h1 { font-size: 1.1rem; }
+  .app header .link { max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app main { padding: 12px; }
+  .app input { font-size: 16px; }
+  .app .row { flex-wrap: wrap; }
+  .app .row > input { flex: 1 1 100%; }
+  .app .row > button { flex: 1; min-height: 46px; }
+  .app table { font-size: .8rem; }
+  .app th, .app td { padding: 8px 3px; }
+}

@@ -1,0 +1,53 @@
+﻿.app { max-width: 480px; margin: 0 auto; padding: 0 12px calc(96px + env(safe-area-inset-bottom, 0px)); }
+.app header { padding: 4px 2px; }
+.app header h1 { font-size: 1.2rem; color: #071a2f; }
+
+/* Scoreboard card */
+.app .board { border-radius: 24px; color: #fff; background: linear-gradient(135deg, #071a2f, #0b3b4a, #0f7a4a, #071a2f); background-size: 300% 300%; animation: cardIn .5s ease, flow 9s ease infinite; box-shadow: 0 18px 36px #071a2f4d; }
+.app .board p { color: #fff; }
+.app .board .score { color: #c6f432; animation: bump .5s ease; }
+.app .conn { display: inline-block; background: #ffffff24; border-radius: 99px; padding: 4px 12px; }
+
+/* Content as separate cards */
+.app main { background: none; box-shadow: none; padding: 4px 0; color: #10233f; }
+.app main h2, .app main p, .app main label { color: #10233f; }
+.app .feed li, .app .scroll, .app main form, .app .chat li, .app .answer:not(:empty), .app .page-head { background: #fff; border: 1px solid #e6edf5; border-radius: 18px; box-shadow: 0 8px 20px #10233f12; }
+.app .feed li { padding: 14px; margin-bottom: 10px; align-items: center; animation: cardIn .45s ease backwards; transition: transform .15s; }
+.app .feed li:active { transform: scale(.97); }
+.app .feed li strong, .app .chat li, .app .chat strong { color: #10233f; }
+.app .feed li p { color: #4b5d78; }
+.app .feed li:nth-child(2) { animation-delay: .07s; }
+.app .feed li:nth-child(3) { animation-delay: .14s; }
+.app .feed li:nth-child(4) { animation-delay: .21s; }
+.app .chip { color: #10233f; }
+.app .chip.four, .app .chip.out { color: #fff; animation: flip .7s ease; }
+.app .scroll, .app main form, .app .page-head { padding: 14px; margin-bottom: 12px; animation: cardIn .45s ease; }
+.app .chat li { padding: 12px 14px; margin-bottom: 8px; animation: cardIn .3s ease; }
+.app main th, .app main td, .app main caption { color: #10233f; }
+
+/* Buttons */
+.app button { border-radius: 14px; transition: transform .15s, box-shadow .2s; }
+.app button:active:not(:disabled) { transform: scale(.93); }
+
+/* Bottom tab bar */
+.app nav { position: fixed; left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-width: 464px; margin: 0 auto; z-index: 10; display: flex; gap: 4px; padding: 6px; background: #fffffff2; border: 1px solid #e6edf5; border-radius: 22px; box-shadow: 0 12px 30px #071a2f33; }
+.app nav button { flex: 1; min-width: 0; min-height: 52px; padding: 4px 0; display: flex; flex-direction: column; align-items: center; font-size: .68rem; border: 0; background: none; color: #4b5d78; }
+.app nav button::before { font-size: 1.15rem; }
+.app nav button:nth-child(1)::before { content: '🏏'; }
+.app nav button:nth-child(2)::before { content: '📊'; }
+.app nav button:nth-child(3)::before { content: '🎯'; }
+.app nav button:nth-child(4)::before { content: '💬'; }
+.app nav button:nth-child(5)::before { content: '🎙️'; }
+.app nav button[aria-current] { background: #071a2f; color: #fff; animation: bump .35s ease; }
+
+.gate-hero, .gate-card { animation: cardIn .6s ease backwards; }
+.gate-card { animation-delay: .15s; }
+
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes flow { 50% { background-position: 100% 100%; } }
+@keyframes bump { 50% { transform: scale(1.1); } }
+@keyframes flip { from { transform: rotateY(360deg) scale(.5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app .board, .gate * { animation: none !important; transition: none !important; }
+}

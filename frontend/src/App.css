@@ -1,0 +1,100 @@
+:root {
+  --night: #071a2f; --turf: #0f7a4a; --lime: #c6f432; --ball: #c8102e;
+  --ink: #10233f; --soft: #e6edf5; --bg: #f2f6fa;
+  font-family: system-ui, sans-serif; color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 720px; margin: auto; padding: 0 12px 40px; }
+header, .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+h1 { font-size: 1.3rem; font-weight: 900; }
+h2 { font-size: 1.1rem; }
+
+/* Scoreboard */
+.board {
+  position: relative; overflow: hidden; text-align: center; color: #fff;
+  padding: 22px 16px; border-radius: 24px;
+  background:
+    radial-gradient(circle at 12% 0, #ffffff55, transparent 35%),
+    radial-gradient(circle at 88% 0, #ffffff55, transparent 35%),
+    linear-gradient(180deg, var(--night) 55%, var(--turf));
+  box-shadow: 0 16px 32px #071a2f40;
+}
+.board::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, #ffffff18, transparent);
+  animation: sweep 6s ease-in-out infinite; pointer-events: none;
+}
+.board p { margin: 4px 0; }
+.score {
+  font-size: clamp(3.5rem, 18vw, 5.5rem); font-weight: 900; line-height: 1.1;
+  color: var(--lime); font-variant-numeric: tabular-nums;
+  animation: pop .5s ease;
+}
+.conn { font-size: .8rem; animation: pulse 1.6s ease-in-out infinite; }
+
+/* Tabs */
+nav {
+  display: flex; gap: 4px; position: sticky; top: 0; z-index: 2;
+  padding: 10px 0; background: var(--bg);
+}
+nav button { flex: 1; padding-inline: 2px; }
+
+/* Buttons and inputs */
+button {
+  font: inherit; font-weight: 700; cursor: pointer; color: var(--ink);
+  background: #fff; border: 1px solid var(--soft); border-radius: 999px;
+  padding: 10px 14px; transition: transform .15s, background .25s, box-shadow .25s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 14px #10233f22; }
+button:active:not(:disabled) { transform: scale(.95); }
+button[aria-current], button[aria-pressed="true"],
+form > button:not(.link), .row > input + button {
+  background: var(--night); border-color: var(--night); color: #fff;
+}
+button:disabled { opacity: .6; cursor: default; }
+.link { border: 0; background: none; text-decoration: underline; }
+input {
+  font: inherit; width: 100%; min-width: 0; padding: 11px 14px;
+  border: 1px solid #9fb0c5; border-radius: 12px;
+}
+:focus-visible { outline: 3px solid #e07a00; outline-offset: 2px; }
+
+/* Content */
+main { background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 8px 24px #10233f12; }
+main > * { animation: rise .35s ease; }
+.stack { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-weight: 600; }
+.feed, .chat { list-style: none; margin: 0; padding: 0; }
+.feed li {
+  display: flex; gap: 12px; padding: 14px 0;
+  border-bottom: 1px solid var(--soft); animation: slide .45s ease;
+}
+.feed p { margin: 4px 0 0; color: #4b5d78; }
+.chip {
+  flex: 0 0 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 900; background: var(--soft);
+}
+.chip.four { background: var(--turf); color: #fff; box-shadow: 0 0 16px #0f7a4a80; animation: spin .7s ease; }
+.chip.out { background: var(--ball); color: #fff; box-shadow: 0 0 16px #c8102e80; animation: shake .6s ease; }
+.chat { max-height: 50vh; overflow-y: auto; margin-bottom: 12px; overflow-wrap: anywhere; }
+.chat li { background: var(--bg); padding: 10px 14px; border-radius: 4px 18px 18px 18px; margin-bottom: 8px; animation: rise .3s ease; }
+.answer:not(:empty) { background: #f0fbd0; padding: 14px; border-radius: 16px; animation: pop .4s ease; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: .9rem; }
+caption { text-align: left; font-weight: 800; padding-bottom: 6px; }
+th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--soft); white-space: nowrap; }
+tbody tr:hover { background: var(--bg); }
+.error { color: var(--ball); animation: shake .4s ease; }
+
+@keyframes sweep { 0%, 40% { left: -60%; } 100% { left: 140%; } }
+@keyframes pop { 50% { transform: scale(1.08); } }
+@keyframes pulse { 50% { opacity: .4; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes spin { from { transform: rotate(-360deg) scale(.4); } }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
