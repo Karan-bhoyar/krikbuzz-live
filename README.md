@@ -1,4 +1,4 @@
-﻿# Krikbuzz Live
+# Krikbuzz Live
 
 Real-time cricket match centre with a live score, commentary, predictions, fan chat and "Ask the match".
 
@@ -54,7 +54,7 @@ Answers are calculated from stored balls. The model may only reword them, and th
 
 ## What breaks first at 100,000 fans
 
-The live demo runs one server process, which holds every socket. Clients also request `/status` after each ball, about 40,000 requests a second. Next steps: send the score inside the ball message, then run several instances with Redis pub/sub.
+The live demo runs one server process, which holds every socket. Clients also request `/status` after each ball, about 40,000 requests a second. Next steps: send the score inside the ball message, then run several instances (Redis pub/sub support is built and tested locally).
 
 
 
@@ -75,3 +75,27 @@ Fans can turn on alerts and get a notification for each wicket. Set `VAPID_PUBLI
 
 Set `REDIS_URL` on each server. Pub/sub shares balls, commentary and chat, one server runs the simulator, and the chat rate limit is shared. Tested locally with 2 servers and 50 clients: every client got the same balls (`python clustercheck.py`).
 
+## Test login
+
+- Fan: `judge@krikbuzz.test` / `KrikFan@2026`
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| M1 Auth and roles | Done |
+| M2 Live feed and scoreboard | Done |
+| M3 Realtime and reconnect replay | Done |
+| M4 Predictions and leaderboard | Done |
+| M5 Chat, rate limit, moderation | Done |
+| M6 AI commentary and Ask | Done. Commentary uses fixed text when nobody is watching or the free LLM limit is reached |
+| M7 Mobile UI and accessibility | Done |
+| G1 Redis scaling | Done, tested locally with 2 servers |
+| G2 Innings summary | Done |
+| Bonus: push, offline PWA, voice Ask | Done |
+
+## AI usage log
+
+- Claude: wrote and changed code for UI designs, offline PWA, push notifications, Redis scaling, voice Ask and check scripts; helped with debugging and README text.
+- My part: ran the commands, deployed to Render and Vercel, and tested the live app.
+- In the app: an LLM writes commentary, answers match questions and moderates chat.
