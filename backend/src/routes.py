@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import random
 import re
 import time
@@ -19,9 +19,12 @@ from .security import (create_token, get_current_user, hash_password,
                        require_admin, verify_password)
 from .services import create_ai_commentary, detailed_scorecard
 from .summary import build_summary
+from .push import router as push_router, send_wicket
 
 router = APIRouter()      # mounted under /api
 ws_router = APIRouter()   # mounted at the root, so the socket is /ws
+
+router.include_router(push_router)
 
 DEMO_MATCH_ID = "demo"
 MAX_OVERS = 20
@@ -287,6 +290,10 @@ async def play_next_ball(match_id: str = DEMO_MATCH_ID) -> dict:
         ball_id, payload = await asyncio.to_thread(insert_ball, match_id)
         recent_balls.append(payload)
         await hub.publish(match_id, payload)
+    if payload["isWicket"]:
+        alert = asyncio.create_task(asyncio.to_thread(send_wicket, payload))
+        background_tasks.add(alert)
+        alert.add_done_callback(background_tasks.discard)
     task = asyncio.create_task(write_commentary(ball_id))
     background_tasks.add(task)
     task.add_done_callback(background_tasks.discard)

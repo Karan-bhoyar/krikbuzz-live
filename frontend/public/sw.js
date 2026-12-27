@@ -1,4 +1,4 @@
-﻿const CACHE = 'krikbuzz-v1'
+const CACHE = 'krikbuzz-v1'
 
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE)
@@ -32,4 +32,15 @@ self.addEventListener('fetch', event => {
       return Response.error()
     }
   })())
+})
+
+self.addEventListener('push', event => {
+  const data = event.data.json()
+  event.waitUntil(self.registration.showNotification(data.title, {
+    body: data.body, icon: '/icon-192.png', tag: 'wicket', renotify: true }))
+})
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  event.waitUntil(self.clients.openWindow('/'))
 })
