@@ -1,4 +1,4 @@
-# Krikbuzz Live
+﻿# Krikbuzz Live
 
 Real-time cricket match centre with a live score, commentary, predictions, fan chat and "Ask the match".
 
@@ -77,7 +77,7 @@ Set `REDIS_URL` on each server. Pub/sub shares balls, commentary and chat, one s
 
 ## Test login
 
-- Fan: `judge@krikbuzz.test` / `KrikFan@2026`
+- Fan: `judge@example.com` / `KrikFan@2026`
 
 ## Feature status
 
