@@ -58,7 +58,11 @@ The single server process holds every socket and the hub is in memory. Clients a
 
 ## Not built yet
 
-Redis scaling, push notifications and offline PWA.
+Redis scaling and push notifications.
+
+## Offline scorecard (PWA)
+
+The app can be installed. A service worker saves the last score and scorecard and shows them without internet.
 
 ## Live demo
 
