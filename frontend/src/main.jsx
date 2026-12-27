@@ -8,7 +8,11 @@ import './cards.css'
 import './motion.css'
 import './auth.css'
 import './stadium.css'
+import './chat.css'
+import './pages.css'
 createRoot(document.getElementById('root')).render(<Gate />)
+
+
 
 
 

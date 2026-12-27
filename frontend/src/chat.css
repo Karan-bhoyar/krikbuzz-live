@@ -1,0 +1,12 @@
+﻿.app:has(.chat) .board { padding: 10px 14px; border-radius: 18px; }
+.app:has(.chat) .board .score { font-size: 2.2rem; line-height: 1.1; }
+.app:has(.chat) .board p { margin: 2px 0; font-size: .8rem; }
+.app:has(.chat) .board::after { display: none; }
+
+.app .chat { display: flex; flex-direction: column; gap: 8px; height: calc(100dvh - 350px); min-height: 220px; margin: 10px 0; padding: 12px; overflow-y: auto; background: #e3ebf4; border-radius: 18px; }
+.app .chat li { flex-shrink: 0; align-self: flex-start; max-width: 85%; margin: 0; padding: 8px 14px; border: 0; border-radius: 4px 16px 16px 16px; box-shadow: 0 1px 3px #071a2f1f; overflow-wrap: anywhere; }
+.app .chat li strong { display: block; font-size: .72rem; color: #0f7a4a; }
+
+.app main:has(.chat) form { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: 0; padding: 8px; border-radius: 99px; }
+.app main:has(.chat) form input { flex: 1 1 0; width: 100%; min-width: 0; margin: 0; border-radius: 99px; }
+.app main:has(.chat) form button { flex: 0 0 auto; width: auto; min-height: 48px; margin: 0; padding: 0 22px; border-radius: 99px; }
