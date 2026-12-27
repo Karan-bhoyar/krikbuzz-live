@@ -27,3 +27,5 @@
   .app table { font-size: .8rem; }
   .app th, .app td { padding: 8px 3px; }
 }
+
+.app header { flex-wrap: wrap; row-gap: 8px; }
