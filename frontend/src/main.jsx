@@ -5,4 +5,10 @@ import './App.css'
 import './mobile.css'
 import './cards.css'
 
+import './motion.css'
+import './auth.css'
+import './stadium.css'
 createRoot(document.getElementById('root')).render(<Gate />)
+
+
+

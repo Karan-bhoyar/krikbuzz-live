@@ -1,0 +1,5 @@
+﻿body:has(.gate) { background: linear-gradient(180deg, #030b1c, #0a3d2e); }
+.gate .gate-hero { padding: 20px 12px 232px; background: #071a2f url('./stadium.svg') bottom / cover no-repeat; box-shadow: 0 16px 40px #0007; }
+.gate .gate-hero::before, .gate .gate-hero::after { display: none; }
+.gate .gate-hero h1 { text-shadow: 0 0 18px #c6f43299; }
+.gate .gate-card { background: #fffffff5; border: 1px solid #ffffff80; }
