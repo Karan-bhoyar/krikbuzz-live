@@ -420,6 +420,20 @@ def get_balls(match_id: str, since: int = 0, limit: int = 0, db: Session = Depen
 
 # ---------- websocket ----------
 
+def remember(event: dict):
+    """Keeps every server's replay cache up to date."""
+    if event["type"] == "ball":
+        if not recent_balls or event["seq"] > recent_balls[-1]["seq"]:
+            recent_balls.append(event)
+    elif event["type"] == "commentary":
+        for item in recent_balls:
+            if item["seq"] == event["seq"]:
+                item["commentary"] = event["commentary"]
+
+
+hub.on_event = remember
+
+
 def cached_balls(match_id: str, after: int):
     """Missed balls from memory, or None if the database is needed."""
     items = [b for b in recent_balls if b["matchId"] == match_id]
@@ -569,10 +583,12 @@ async def send_chat(match_id: str, data: ChatIn, db: Session = Depends(get_db),
     if not text:
         raise HTTPException(422, "Message cannot be empty")
 
+    if hub.redis and not await hub.allow(user_id):
+        raise HTTPException(429, "Maximum 5 messages per 10 seconds")
     window, now = chat_windows[user_id], time.monotonic()
     while window and now - window[0] >= CHAT_WINDOW_SECONDS:
         window.popleft()
-    if len(window) >= CHAT_LIMIT:
+    if not hub.redis and len(window) >= CHAT_LIMIT:
         raise HTTPException(429, "Maximum 5 messages per 10 seconds")
     window.append(now)
 

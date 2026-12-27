@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .database import Base, SessionLocal, engine
 from .models import Match
+from .realtime import hub
 from .routes import (DEMO_MATCH_ID, TEAM_1, TEAM_2, play_next_ball, router,
                      ws_router)
 
@@ -28,7 +29,8 @@ async def demo_simulator():
     next_tick = loop.time()
     while True:
         try:
-            await play_next_ball(DEMO_MATCH_ID)
+            if await hub.is_leader():
+                await play_next_ball(DEMO_MATCH_ID)
         except Exception as exc:
             print("Simulator error:", repr(exc))
         # Fixed schedule, so slow database calls do not add to the gap.
@@ -40,12 +42,14 @@ async def demo_simulator():
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     ensure_demo_match()
+    await hub.start()
     task = asyncio.create_task(demo_simulator())
     try:
         yield
     finally:
         task.cancel()
         await asyncio.gather(task, return_exceptions=True)
+        await hub.stop()
 
 
 app = FastAPI(title="Krikbuzz Live API", version="4.0.0", lifespan=lifespan)

@@ -54,11 +54,9 @@ Answers are calculated from stored balls. The model may only reword them, and th
 
 ## What breaks first at 100,000 fans
 
-The single server process holds every socket and the hub is in memory. Clients also request `/status` after each ball, about 40,000 requests a second. Next steps: send the score inside the ball message, then run several instances with Redis pub/sub.
+The live demo runs one server process, which holds every socket. Clients also request `/status` after each ball, about 40,000 requests a second. Next steps: send the score inside the ball message, then run several instances with Redis pub/sub.
 
-## Not built yet
 
-Redis scaling.
 
 ## Offline scorecard (PWA)
 
@@ -72,3 +70,8 @@ The app can be installed. A service worker saves the last score and scorecard an
 ## Wicket push notifications
 
 Fans can turn on alerts and get a notification for each wicket. Set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on the backend.
+
+## Scaling with Redis
+
+Set `REDIS_URL` on each server. Pub/sub shares balls, commentary and chat, one server runs the simulator, and the chat rate limit is shared. Tested locally with 2 servers and 50 clients: every client got the same balls (`python clustercheck.py`).
+

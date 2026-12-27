@@ -101,7 +101,7 @@ flushers: set = set()
 
 async def generate_commentary(ball_data: dict) -> str:
     """One AI call covers every ball of the last few seconds (free quota)."""
-    if not any(hub.clients.values()):      # nobody is watching
+    if not hub.has_watchers():      # nobody is watching
         return fallback_commentary(ball_data)
     future = asyncio.get_running_loop().create_future()
     pending.append((ball_data, future))
