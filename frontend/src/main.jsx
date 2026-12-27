@@ -13,7 +13,9 @@ import './pages.css'
 import './pwa'
 import './push'
 import './voicewave'
+import './desktop.css'
 createRoot(document.getElementById('root')).render(<Gate />)
+
 
 
 
