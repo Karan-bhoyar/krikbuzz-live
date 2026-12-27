@@ -59,3 +59,8 @@ The single server process holds every socket and the hub is in memory. Clients a
 ## Not built yet
 
 Redis scaling, push notifications and offline PWA.
+
+## Live demo
+
+- App: https://krikbuzz-live-green.vercel.app
+- API: https://krikbuzz-live-iv3p.onrender.com
