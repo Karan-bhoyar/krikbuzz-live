@@ -58,7 +58,7 @@ The single server process holds every socket and the hub is in memory. Clients a
 
 ## Not built yet
 
-Redis scaling and push notifications.
+Redis scaling.
 
 ## Offline scorecard (PWA)
 
@@ -68,3 +68,7 @@ The app can be installed. A service worker saves the last score and scorecard an
 
 - App: https://krikbuzz-live-green.vercel.app
 - API: https://krikbuzz-live-iv3p.onrender.com
+
+## Wicket push notifications
+
+Fans can turn on alerts and get a notification for each wicket. Set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on the backend.
