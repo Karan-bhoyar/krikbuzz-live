@@ -5,6 +5,7 @@ from functools import lru_cache
 from google import genai
 
 from .config import settings
+from .realtime import hub
 
 # gemini-2.0 models have been shut down, so replace an old setting.
 MODEL = settings.gemini_model
@@ -34,7 +35,7 @@ def _client():
     return genai.Client(api_key=settings.gemini_api_key)
 
 
-async def _generate(prompt: str) -> str | None:
+async def _generate(prompt: str, timeout: float = TIMEOUT_SECONDS) -> str | None:
     """Returns None if there is no key, or the call fails or is too slow."""
     client = _client()
     if not client:
@@ -42,7 +43,7 @@ async def _generate(prompt: str) -> str | None:
     try:
         response = await asyncio.wait_for(
             client.aio.models.generate_content(model=MODEL, contents=prompt),
-            TIMEOUT_SECONDS)
+            timeout)
         return (response.text or "").strip() or None
     except Exception as exc:
         print("LLM unavailable:", type(exc).__name__, str(exc)[:150])
@@ -79,15 +80,43 @@ def commentary_is_grounded(line: str, b: dict) -> bool:
     return b["batter_runs"] == 6 or not re.search(r"\b(six|sixer|maximum)\b", lower)
 
 
+BATCH_SECONDS = 20
+pending: list = []
+flushers: set = set()
+
+
 async def generate_commentary(ball_data: dict) -> str:
-    line = await _generate(
-        "Write one short cricket commentary line (under 20 words) using ONLY these "
-        "facts. is_legal=false means a wide. Do not mention the score, match "
-        "situation, shot type, field position or any statistic. Facts: "
-        + str(ball_data))
-    if line and len(line) <= 300 and commentary_is_grounded(line, ball_data):
-        return line
-    return fallback_commentary(ball_data)
+    """One AI call covers every ball of the last few seconds (free quota)."""
+    if not any(hub.clients.values()):      # nobody is watching
+        return fallback_commentary(ball_data)
+    future = asyncio.get_running_loop().create_future()
+    pending.append((ball_data, future))
+    if not any(not task.done() for task in flushers):
+        task = asyncio.create_task(flush_commentary())
+        flushers.add(task)
+        task.add_done_callback(flushers.discard)
+    return await future
+
+
+async def flush_commentary():
+    while pending:
+        await asyncio.sleep(BATCH_SECONDS)
+        batch = pending[:]
+        pending.clear()
+        facts = "\n".join(f"{i}. {data}" for i, (data, _) in enumerate(batch, 1))
+        reply = await _generate(
+            "For each numbered ball write one short cricket commentary line (under "
+            "20 words) using ONLY that ball's facts. is_legal=false means a wide. "
+            "Do not mention the score, match situation, shot type, field position "
+            "or any statistic. Reply with the same numbers, one line each.\n" + facts,
+            timeout=15)
+        lines = {int(n): text.strip() for n, text in
+                 re.findall(r"^\s*(\d+)[.)]\s*(.+)$", reply or "", re.MULTILINE)}
+        for i, (data, future) in enumerate(batch, 1):
+            line = lines.get(i, "")
+            good = line and len(line) <= 300 and commentary_is_grounded(line, data)
+            if not future.done():
+                future.set_result(line if good else fallback_commentary(data))
 
 
 # ---------- moderation ----------
