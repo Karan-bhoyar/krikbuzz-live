@@ -269,6 +269,14 @@ def insert_ball(match_id: str) -> tuple[int, dict]:
                 score, target_for(db, match_id, innings)):
             score_over(db, match_id, innings, over)
 
+        # cleanup: innings over
+        db.flush()
+        done = totals(get_innings_balls(db, match_id, ball.innings))
+        if is_finished(done, target_for(db, match_id, ball.innings)):
+            score_over(db, match_id, ball.innings, ball.over_no)
+            db.query(Prediction).filter(
+                Prediction.match_id == match_id, Prediction.innings == ball.innings,
+                Prediction.over_no > ball.over_no).delete()
         db.commit()
         db.refresh(ball)
         return ball.id, ball_payload(ball)
