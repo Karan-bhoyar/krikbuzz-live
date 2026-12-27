@@ -1,11 +1,10 @@
-﻿.voice-wave { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 220px; padding: 22px; border-radius: 24px; background: #071a2f; color: #fff; font: 700 14px system-ui; box-shadow: 0 16px 40px #0008; pointer-events: none; }
+﻿.voice-wave { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
 .voice-wave[hidden] { display: none; }
-.voice-mic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #c8102e; font-size: 28px; animation: voice-ring 1.4s ease-out infinite; }
-.voice-bars { display: flex; align-items: center; gap: 5px; height: 40px; }
-.voice-bars i { width: 6px; height: 100%; border-radius: 6px; background: #c6f432; transform: scaleY(.2); animation: voice-bar .9s ease-in-out infinite; }
-.voice-bars i:nth-child(2), .voice-bars i:nth-child(6) { animation-delay: .15s; }
-.voice-bars i:nth-child(3), .voice-bars i:nth-child(5) { animation-delay: .3s; }
-.voice-bars i:nth-child(4) { animation-delay: .45s; }
-@keyframes voice-bar { 50% { transform: scaleY(1); } }
-@keyframes voice-ring { from { box-shadow: 0 0 0 0 #c8102eaa; } to { box-shadow: 0 0 0 22px #c8102e00; } }
-@media (prefers-reduced-motion: reduce) { .voice-mic, .voice-bars i { animation: none; } }
+.voice-orb { position: relative; display: grid; place-items: center; width: 180px; height: 180px; }
+.voice-orb i { position: absolute; width: 76px; height: 76px; border-radius: 50%; border: 2px solid #0f7a4a; background: #0f7a4a22; animation: voice-ripple 2.1s ease-out infinite; }
+.voice-orb i:nth-child(2) { animation-delay: .7s; }
+.voice-orb i:nth-child(3) { animation-delay: 1.4s; }
+.voice-mic { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(145deg, #15a362, #0a5c39); color: #fff; box-shadow: 0 10px 28px #0a5c3988; }
+.voice-wave span { padding: 6px 16px; border-radius: 99px; background: #071a2f; color: #fff; font: 600 13px system-ui; }
+@keyframes voice-ripple { from { transform: scale(1); opacity: 1; } to { transform: scale(2.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .voice-orb i { animation: none; opacity: 0; } }
