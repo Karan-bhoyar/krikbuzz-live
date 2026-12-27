@@ -2,7 +2,7 @@
 
 Real-time cricket match centre with a live score, commentary, predictions, fan chat and "Ask the match".
 
-**Stack:** React + Vite, FastAPI, PostgreSQL, native WebSockets, Gemini.
+**Stack:** React + Vite, FastAPI, PostgreSQL, native WebSockets, Groq.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Settings in `backend/.env`: `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `CORS_ORIGINS`.
+Settings in `backend/.env`: `DATABASE_URL`, `JWT_SECRET`, `GROQ_API_KEY`, `CORS_ORIGINS`.
 
 ## Admin
 

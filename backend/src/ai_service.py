@@ -2,6 +2,7 @@ import asyncio
 import re
 from functools import lru_cache
 
+import httpx
 from google import genai
 
 from .config import settings
@@ -37,6 +38,19 @@ def _client():
 
 async def _generate(prompt: str, timeout: float = TIMEOUT_SECONDS) -> str | None:
     """Returns None if there is no key, or the call fails or is too slow."""
+    if settings.groq_api_key:
+        try:
+            async with httpx.AsyncClient(timeout=timeout) as http:
+                res = await http.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {settings.groq_api_key}"},
+                    json={"model": settings.groq_model, "reasoning_effort": "low",
+                          "messages": [{"role": "user", "content": prompt}]})
+            res.raise_for_status()
+            return (res.json()["choices"][0]["message"]["content"] or "").strip() or None
+        except Exception as exc:
+            print("LLM unavailable:", type(exc).__name__, str(exc)[:150])
+            return None
     client = _client()
     if not client:
         return None

@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = 10080
 
     gemini_api_key: str = ""
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
     gemini_model: str = "gemini-3.5-flash-lite"
 
     redis_url: str = ""
