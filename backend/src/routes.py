@@ -51,6 +51,8 @@ OUTCOMES = [
 ]
 
 chat_windows = defaultdict(deque)
+recent_balls = deque(maxlen=200)
+known_matches = set()
 summary_cache = {}
 ball_lock = asyncio.Lock()
 background_tasks: set[asyncio.Task] = set()
@@ -275,6 +277,7 @@ def insert_ball(match_id: str) -> tuple[int, dict]:
 async def play_next_ball(match_id: str = DEMO_MATCH_ID) -> dict:
     async with ball_lock:
         ball_id, payload = await asyncio.to_thread(insert_ball, match_id)
+        recent_balls.append(payload)
         await hub.publish(match_id, payload)
     task = asyncio.create_task(write_commentary(ball_id))
     background_tasks.add(task)
@@ -303,6 +306,9 @@ async def write_commentary(ball_id: int):
         ball = await asyncio.to_thread(load_ball, ball_id)
         line = await create_ai_commentary(ball)   # no DB connection held here
         await asyncio.to_thread(save_commentary, ball_id, line)
+        for item in recent_balls:
+            if item["matchId"] == ball.match_id and item["seq"] == ball.seq:
+                item["commentary"] = line
         await hub.publish(ball.match_id, {
             "type": "commentary", "seq": ball.seq, "commentary": line})
     except Exception as exc:
@@ -399,6 +405,16 @@ def get_balls(match_id: str, since: int = 0, limit: int = 0, db: Session = Depen
 
 # ---------- websocket ----------
 
+def cached_balls(match_id: str, after: int):
+    """Missed balls from memory, or None if the database is needed."""
+    items = [b for b in recent_balls if b["matchId"] == match_id]
+    if not items or items[0]["seq"] > after + 1:
+        return None
+    if items[-1]["seq"] - items[0]["seq"] != len(items) - 1:
+        return None
+    return [b for b in items if b["seq"] > after]
+
+
 async def stream_events(websocket: WebSocket, match_id: str, last_seq: int, queue):
     async def send_balls(balls):
         nonlocal last_seq
@@ -407,7 +423,10 @@ async def stream_events(websocket: WebSocket, match_id: str, last_seq: int, queu
             last_seq = payload["seq"]
 
     # Subscribed already, so nothing published during this replay is lost.
-    await send_balls(await asyncio.to_thread(load_balls, match_id, last_seq))
+    missed = cached_balls(match_id, last_seq)
+    if missed is None:
+        missed = await asyncio.to_thread(load_balls, match_id, last_seq)
+    await send_balls(missed)
 
     while True:
         event = await queue.get()
@@ -426,8 +445,13 @@ async def wait_for_disconnect(websocket: WebSocket):
 
 
 def match_exists(match_id: str) -> bool:
+    if match_id in known_matches:
+        return True
     with SessionLocal() as db:
-        return db.get(Match, match_id) is not None
+        found = db.get(Match, match_id) is not None
+    if found:
+        known_matches.add(match_id)
+    return found
 
 
 @router.websocket("/ws")       # /api/ws: keep until App.jsx is updated
