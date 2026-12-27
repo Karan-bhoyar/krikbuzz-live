@@ -10,7 +10,9 @@ import './auth.css'
 import './stadium.css'
 import './chat.css'
 import './pages.css'
+import './pwa'
 createRoot(document.getElementById('root')).render(<Gate />)
+
 
 
 
