@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import random
 import re
 import time
@@ -325,7 +325,7 @@ async def write_commentary(ball_id: int):
 
 # ---------- health and auth ----------
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 def health():
     return {"status": "ok"}
 
